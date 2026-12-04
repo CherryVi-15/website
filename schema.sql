@@ -7,7 +7,7 @@ create table if not exists izih.orders (
  created_at timestamptz not null default now(),
  shipping jsonb not null,
  subtotal integer not null check (subtotal > 0),
- delivery integer not null check (delivery = 2000),
+ delivery integer not null check (delivery in (0,2000)),
  total integer generated always as (subtotal + delivery) stored,
  gst_included_rate numeric not null default 18,
  gateway_order text unique,
@@ -19,7 +19,7 @@ create table if not exists izih.orders (
 create table if not exists izih.order_items (
  order_id uuid not null references izih.orders(id),
  flavor text not null,
- pack integer not null check (pack in (2,5,10)),
+ pack integer not null check (pack in (1,2,5,10)),
  quantity integer not null check (quantity between 1 and 99),
  unit_price integer not null check (unit_price > 0),
  primary key (order_id, flavor, pack)
@@ -28,3 +28,4 @@ alter table izih.orders enable row level security;
 alter table izih.order_items enable row level security;
 alter table izih.orders add column if not exists confirmation_sent_at timestamptz;
 commit;
+

@@ -1,3 +1,4 @@
+import {products} from '../public/catalog.mjs'
 import {database,Problem} from './core.mjs'
 
 const names={karak:'Karak',sufi:'Sufi',zinty:'Zinty',koka:'Koka',hazelnut:'Natkhat',vanilla:'Vanni',caff:'Caff',esra:'Esra'}
@@ -11,7 +12,7 @@ export function confirmationMessage(order,items,from){
   'We received your payment. Thanks for ordering from IZIH!',
   'Order reference: '+order.id,
   '',
-  ...items.map(item=> names[item.flavor]+' · Pack of '+item.pack+' × '+item.quantity+' · '+money(item.unit_price*item.quantity)),
+  ...items.map(item=> (products.find(product=>product.id===item.flavor)?.label||(names[item.flavor]||item.flavor)+' · Pack of '+item.pack)+' × '+item.quantity+' · '+money(item.unit_price*item.quantity)),
   '',
   'Indore delivery: '+money(order.delivery),
   'Total paid: '+money(order.total),
